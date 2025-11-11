@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sassy Trash - Colección Essentials</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de estilo: Fondo negro/gris oscuro, fuente legible (Inter) y colores de Sassy Trash -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A; /* Fondo casi negro */
+            color: #E5E7EB; /* Texto gris muy claro */
+            margin: 0;
+            padding: 0;
+        }
+        /* Color principal de texto (azul acento) y enlaces */
+        .sass-link {
+            color: #60A5FA; /* Azul claro */
+            transition: color 0.1s;
+        }
+        .sass-link:hover {
+            color: #93C5FD; /* Azul más claro al pasar el ratón */
+        }
+        /* Animación para el modal */
+        .modal-enter {
+            transition: all 0.3s ease-out;
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        .modal-enter-active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        /* Clase para asegurar que el contenido esté por encima del video */
+        .z-content {
+            z-index: 20;
+        }
+    </style>
+    <!-- Incluir iconos simples de Lucide para la barra superior -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body onload="lucide.createIcons(); checkInitialView();">
+
+    <!-- 1. Barra de Navegación Superior (Sassy Trash Header) -->
+    <header id="mainHeader" class="bg-[#111827] text-white sticky top-0 z-50 hidden">
+        <div class="px-3 py-1 flex items-center justify-between space-x-2 text-sm">
+            <!-- Logo y Ubicación -->
+            <div class="flex items-center space-x-2 flex-shrink-0">
+                <!-- LOGO SASSY TRASH con Icono de Papelera -->
+                <a href="#" onclick="backToCatalog()" class="flex items-center text-xl font-extrabold p-1 border border-transparent hover:border-gray-500 rounded space-x-1">
+                    <i data-lucide="trash-2" class="w-6 h-6 text-[#60A5FA]"></i>
+                    <span class="text-white">SASSY </span><span class="text-[#60A5FA] font-normal">TRASH</span>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white flex items-center p-1 border border-transparent hover:border-gray-500 rounded hidden sm:flex">
+                    <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>
+                    Enviar a <br><span class="font-bold text-sm">España</span>
+                </a>
+            </div>
+
+            <!-- Barra de Búsqueda (Central) -->
+            <div class="flex-grow max-w-2xl hidden md:flex">
+                <input type="text" placeholder="Buscar en Sassy Trash" class="w-full p-2 rounded-l-md text-black focus:outline-none focus:ring-2 focus:ring-[#60A5FA]">
+                <button class="bg-[#60A5FA] p-2 rounded-r-md text-white hover:bg-[#3B82F6]">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Íconos de Usuario y Carrito -->
+            <div class="flex items-center space-x-3 text-sm flex-shrink-0">
+                <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded hidden sm:block">
+                    <p class="text-xs">Hola, identifícate</p>
+                    <p class="font-bold">Cuenta y Listas</p>
+                </a>
+                <a href="#" class="relative p-1 border border-transparent hover:border-gray-500 rounded">
+                    <i data-lucide="shopping-cart" class="w-7 h-7 text-[#60A5FA]"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 text-white font-bold text-lg bg-red-600 rounded-full px-1 text-xs">0</span>
+                    <p class="text-xs mt-[-5px]">Carrito</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Barra de Categorías (2da Fila) -->
+        <nav class="bg-[#1F2937] text-white px-3 py-1 flex space-x-4 text-xs font-semibold">
+            <a href="#" onclick="backToCatalog()" class="p-1 border border-transparent hover:border-gray-500 flex items-center rounded">
+                <i data-lucide="menu" class="w-4 h-4 mr-1"></i> Todo
+            </a>
+            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Lanzamientos</a>
+            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Accesorios</a>
+            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Sassy Prime</a>
+        </nav>
+    </header>
+
+    <!-- 2. VISTA DE INTRODUCCIÓN CON VIDEO DE FONDO -->
+    <div id="introView" class="min-h-screen w-full relative overflow-hidden flex items-center justify-center transition-opacity duration-500 opacity-100">
+        <!-- Video Background (Placeholder URL for a dark, abstract effect) -->
+        <video id="video-bg" autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover opacity-70">
+            <!-- NOTA: Reemplaza esta URL con tu video de producto/ambiente. -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-dark-smoke-effect-1507-large.mp4" type="video/mp4">
+            Tu navegador no soporta el tag de video.
+        </video>
+
+        <!-- Contenido de Superposición (Yeezy Style Minimalista) -->
+        <div class="relative z-content text-center p-8 bg-black/40 rounded-lg shadow-2xl backdrop-blur-sm">
+            <p class="text-gray-300 text-md tracking-widest uppercase mb-2 font-light">Sassy Trash presenta</p>
+            <h1 class="text-6xl sm:text-7xl font-extrabold text-[#60A5FA] uppercase tracking-widest mb-8 border-b border-[#60A5FA]/50 pb-2">
+                ESSENTIALS
+            </h1>
+            <button onclick="enterSite()" class="mt-4 px-12 py-4 bg-white text-black font-bold text-lg uppercase tracking-widest rounded-full transition-all duration-300 hover:bg-[#60A5FA] hover:text-white shadow-xl hover:shadow-[#60A5FA]/50">
+                ENTRAR A LA COLECCIÓN
+            </button>
+            
+            <!-- SEGUNDO LOGO CENTRADO (PARTE INFERIOR) -->
+            <div class="mt-12 flex justify-center items-center text-xl font-extrabold space-x-1">
+                <i data-lucide="trash-2" class="w-8 h-8 text-[#60A5FA]"></i>
+                <span class="text-white">SASSY </span><span class="text-[#60A5FA] font-normal">TRASH</span>
+            </div>
+        </div>
+
+        <!-- REDES SOCIALES (Esquina Inferior Izquierda) -->
+        <div class="absolute bottom-8 left-8 z-content flex flex-col space-y-4">
+            <a href="#" target="_blank" class="text-[#60A5FA] hover:text-white transition">
+                <i data-lucide="instagram" class="w-6 h-6"></i>
+            </a>
+            <a href="#" target="_blank" class="text-[#60A5FA] hover:text-white transition">
+                <i data-lucide="twitter" class="w-6 h-6"></i>
+            </a>
+            <a href="#" target="_blank" class="text-[#60A5FA] hover:text-white transition">
+                <i data-lucide="facebook" class="w-6 h-6"></i>
+            </a>
+        </div>
+    </div>
+    
+    <!-- 3. VISTA PRINCIPAL DEL CATÁLOGO (Inicialmente oculta) -->
+    <!-- Se añadieron clases de transición para el fundido -->
+    <div id="catalogView" class="container mx-auto mt-8 px-4 pb-12 hidden transition-opacity duration-500 opacity-0">
+        
+        <!-- Título de la Colección (Yeezy Style: grande, centrado y en mayúsculas) -->
+        <h1 class="text-4xl lg:text-5xl font-extrabold text-white text-center uppercase tracking-widest mb-12 border-b border-gray-700 pb-4">
+            COLECCIÓN TRASH ESSENTIALS
+        </h1>
+
+        <!-- Grid de Productos (Amazon Style: estructura de catálogo) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <!-- Card 1: Sudadera Oversize -->
+            <a href="#" onclick="selectProduct('Sudadera Oversize V3', '99.99', 'Sudadera con capucha, 450GSM. Algodón pesado de la más alta calidad. Corte oversize y hombros caídos, minimalismo puro.', 'Void Black', 'TRSH-OVRSZ-V3')" 
+               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
+                <!-- Image Placeholder -->
+                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
+                        [IMAGEN DE SUDADERA OVERSIZE]
+                    </p>
+                </div>
+                
+                <!-- Info -->
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
+                    Sudadera V3
+                </h2>
+                <p class="text-sm text-gray-400 mb-2">
+                    Void Black
+                </p>
+                <p class="text-xl text-[#10B981] font-semibold">
+                    €99.<span class="text-lg">99</span>
+                </p>
+                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
+                    VER PRODUCTO
+                </button>
+            </a>
+
+            <!-- Card 2: Camiseta Heavyweight -->
+            <a href="#" onclick="selectProduct('Camiseta Heavyweight V4', '49.99', 'Camiseta de algodón grueso (300GSM) con caída perfecta. Ajuste relajado y minimalista, ideal para layering.', 'Dirty White', 'TRSH-TEE-V4')"
+               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
+                <!-- Image Placeholder -->
+                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
+                        [IMAGEN DE CAMISETA MINIMALISTA]
+                    </p>
+                </div>
+                
+                <!-- Info -->
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
+                    Camiseta V4
+                </h2>
+                <p class="text-sm text-gray-400 mb-2">
+                    Dirty White
+                </p>
+                <p class="text-xl text-[#10B981] font-semibold">
+                    €49.<span class="text-lg">99</span>
+                </p>
+                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
+                    VER PRODUCTO
+                </button>
+            </a>
+            
+            <!-- Card 3: Pantalón de Chándal -->
+            <a href="#" onclick="selectProduct('Pantalón Chándal V2', '119.99', 'Pantalón de chándal pesado con puños elásticos. Corte cónico y ajuste cómodo. Logo sutil bordado.', 'Stone Grey', 'TRSH-PANT-V2')"
+               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
+                <!-- Image Placeholder -->
+                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
+                        [IMAGEN DE PANTALÓN CHÁNDAL]
+                    </p>
+                </div>
+                
+                <!-- Info -->
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
+                    Pantalón V2
+                </h2>
+                <p class="text-sm text-gray-400 mb-2">
+                    Stone Grey
+                </p>
+                <p class="text-xl text-[#10B981] font-semibold">
+                    €119.<span class="text-lg">99</span>
+                </p>
+                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
+                    VER PRODUCTO
+                </button>
+            </a>
+
+            <!-- Card 4: Gorra Logotipo -->
+            <a href="#" onclick="selectProduct('Gorra Logotipo V1', '29.99', 'Gorra de béisbol de seis paneles. Algodón con lavado vintage y logo bordado. Talla única con ajuste de correa.', 'Vintage Navy', 'TRSH-HAT-V1')"
+               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
+                <!-- Image Placeholder -->
+                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
+                        [IMAGEN DE GORRA]
+                    </p>
+                </div>
+                
+                <!-- Info -->
+                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
+                    Gorra Logo
+                </h2>
+                <p class="text-sm text-gray-400 mb-2">
+                    Vintage Navy
+                </p>
+                <p class="text-xl text-[#10B981] font-semibold">
+                    €29.<span class="text-lg">99</span>
+                </p>
+                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
+                    VER PRODUCTO
+                </button>
+            </a>
+            
+        </div>
+        
+    </div>
+    
+    <!-- 4. VISTA DE DETALLE DEL PRODUCTO (Inicialmente oculta) -->
+    <!-- Se añadieron clases de transición para el fundido -->
+    <div id="detailView" class="container mx-auto mt-4 px-4 pb-12 hidden transition-opacity duration-500 opacity-0">
+        
+        <!-- Botón para volver al catálogo -->
+        <a href="#" onclick="backToCatalog()" class="flex items-center text-sm text-gray-400 hover:text-white mb-6">
+            <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+            Volver al Catálogo
+        </a>
+
+        <!-- Layout de 3 Columna s: Imágenes, Info Central, Caja de Compra -->
+        <div class="flex flex-col lg:flex-row gap-6 bg-[#1F2937] p-6 rounded-lg shadow-xl shadow-gray-900">
+
+            <!-- Columna 1: Imágenes y Opciones (1/3 del ancho en escritorio) -->
+            <div class="lg:w-1/3 flex flex-col items-center">
+                <!-- Contenedor de la Imagen Principal -->
+                <div id="product-image" class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg">
+                    <p class="text-lg text-gray-400 uppercase tracking-widest p-4 text-center">
+                        [IMAGEN DE PRODUCTO]
+                    </p>
+                </div>
+                <!-- Opciones de Color/Miniaturas -->
+                <div class="flex space-x-2 mt-4">
+                    <div class="w-12 h-12 border-2 border-[#60A5FA] rounded-full bg-black cursor-pointer transition"></div>
+                    <div class="w-12 h-12 border-2 border-gray-600 rounded-full bg-gray-500 cursor-pointer transition hover:border-[#60A5FA]"></div>
+                    <div class="w-12 h-12 border-2 border-gray-600 rounded-full bg-white cursor-pointer transition hover:border-[#60A5FA]"></div>
+                </div>
+            </div>
+
+            <!-- Columna 2: Detalles del Producto (1/3 del ancho en escritorio) -->
+            <div class="lg:w-1/3 space-y-4">
+                <h1 id="detail-name" class="text-3xl font-extrabold leading-tight tracking-widest text-white uppercase">
+                    [Nombre del Producto]
+                </h1>
+                
+                <!-- Calificación de Estrellas y Enlaces -->
+                <div class="flex items-center text-sm">
+                    <span class="text-yellow-400 text-xl mr-2">★★★★☆</span>
+                    <span class="text-gray-400 mr-2">4.5</span>
+                    <a href="#" class="sass-link border-r border-gray-700 pr-2">2,450 valoraciones</a>
+                    <a href="#" class="sass-link pl-2">Colección "Trash"</a>
+                </div>
+
+                <div class="border-t border-gray-700 pt-4 space-y-2">
+                    <p class="text-xs text-gray-400">Precio de Lanzamiento:</p>
+                    <p id="detail-price" class="text-4xl text-[#10B981] font-light">
+                        <span class="text-xl">€</span>0.<span class="text-2xl">00</span>
+                    </p>
+                    <p class="text-sm">
+                        **Envío GRATIS** con Sassy Prime.
+                    </p>
+                </div>
+
+                <!-- Selector de Talla (Nuevo elemento para ropa) -->
+                <div class="pt-2">
+                    <label for="size" class="font-bold text-sm mb-2 block text-white">Selecciona Talla:</label>
+                    <select id="size-selector" class="p-2 border border-gray-600 rounded bg-gray-700 text-gray-100 text-sm w-full lg:w-3/4 focus:ring-[#60A5FA] focus:border-[#60A5FA]">
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </div>
+
+                <!-- Descripción Rápida -->
+                <div class="pt-4">
+                    <p class="font-bold text-sm mb-2 text-white">Acerca de este artículo:</p>
+                    <p id="detail-description" class="list-disc text-sm text-gray-300 space-y-1">
+                        [Descripción inyectada]
+                    </p>
+                    <ul class="list-disc ml-5 text-sm text-gray-300 space-y-1 mt-2">
+                        <li>**Ajuste:** Diseño *Oversize* con hombros caídos.</li>
+                        <li>**Material:** 100% Algodón pesado (450 gsm).</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" id="detail-sku-ref">
+                <input type="hidden" id="detail-product-name">
+            </div>
+
+            <!-- Columna 3: Caja de Compra (1/3 del ancho en escritorio) -->
+            <div class="lg:w-1/3 p-4 border border-gray-700 rounded-lg shadow-xl shadow-gray-900 space-y-4 self-start bg-[#111827]">
+                <p id="box-price" class="text-3xl font-light text-[#10B981]">
+                    <span class="text-xl">€</span>0.<span class="text-2xl">00</span>
+                </p>
+
+                <!-- Estado del Stock -->
+                <p class="text-lg text-[#22C55E] font-bold">En stock.</p>
+                <p class="text-sm text-gray-300">
+                    Entrega rápida garantizada.
+                </p>
+
+                <!-- Selector de Cantidad -->
+                <div class="flex items-center space-x-2">
+                    <label for="quantity-selector" class="text-sm font-semibold text-gray-300">Cantidad:</label>
+                    <select id="quantity-selector" class="p-1 border border-gray-600 rounded bg-gray-700 text-gray-100 text-sm">
+                        <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    </select>
+                </div>
+
+                <!-- Botones de Compra (CTA) -->
+                <button onclick="addToCart()"
+                    class="w-full py-2 bg-[#60A5FA] text-white font-semibold rounded-lg shadow transition hover:bg-[#3B82F6]">
+                    Añadir al carrito
+                </button>
+                <button onclick="openCheckoutModal()"
+                    class="w-full py-2 bg-[#3B82F6] text-white font-semibold rounded-lg shadow transition hover:bg-[#1D4ED8]">
+                    Comprar ya (Checkout)
+                </button>
+
+                <!-- Garantía y Entrega -->
+                <div class="text-xs space-y-2 pt-2 border-t border-gray-700">
+                    <div class="flex items-center">
+                        <i data-lucide="lock" class="w-4 h-4 mr-2 text-gray-500"></i>
+                        <p class="text-gray-400">Transacción segura</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sección de Información (Pie de página conceptual) -->
+    <div class="mt-16 p-6 bg-[#1F2937] rounded-t-lg shadow-xl shadow-gray-900 border-t border-gray-700">
+        <div class="container mx-auto">
+            <h3 class="text-xl font-bold mb-4 text-white uppercase tracking-widest">SASSY TRASH INFORMACIÓN</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm text-gray-300">
+                <div>
+                    <p class="font-semibold text-white">Servicio al Cliente:</p>
+                    <a href="#" class="sass-link block">Contacto</a>
+                    <a href="#" class="sass-link block">Devoluciones</a>
+                </div>
+                <div>
+                    <p class="font-semibold text-white">Sobre Nosotros:</p>
+                    <a href="#" class="sass-link block">La Marca</a>
+                    <a href="#" class="sass-link block">Sassy Prime</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHECKOUT (SUPERPUESTO) -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-50 p-4">
+        <div class="bg-[#1F2937] w-full max-w-lg p-8 rounded-lg shadow-2xl border border-gray-700 modal-enter" id="modalContent">
+            
+            <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+                <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Finalizar Compra</h2>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-[#60A5FA]">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <form id="purchaseForm" class="space-y-4">
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-400 mb-1">Nombre Completo</label>
+                    <input type="text" id="fullName" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-400 mb-1">Correo Electrónico</label>
+                    <input type="email" id="email" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]">
+                </div>
+                <div>
+                    <label for="address" class="block text-sm font-medium text-gray-400 mb-1">Dirección de Envío</label>
+                    <input type="text" id="address" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]">
+                </div>
+                
+                <div class="border-t border-gray-700 pt-4 mt-6">
+                    <p class="text-lg font-bold text-white">Total a Pagar: <span id="checkout-total-price" class="text-[#10B981]">€0.00</span></p>
+                </div>
+
+                <button type="submit" 
+                    class="w-full py-3 bg-[#60A5FA] text-white font-bold uppercase rounded-lg shadow-lg transition hover:bg-[#3B82F6] mt-4">
+                    Confirmar Pago y Envío
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- NOTIFICACIÓN (Para mensajes simples) -->
+    <div id="notification" class="fixed top-5 right-5 bg-black text-white p-4 rounded-lg shadow-2xl z-50 transition-opacity duration-500 hidden opacity-0"></div>
+
+
+    <!-- Script de funciones de simulación de navegación y compra -->
+    <script>
+        // --- Variables Globales y Constantes de Transición ---
+        let cartCount = 0;
+        let selectedProductPrice = 0; 
+        const TRANSITION_DURATION = 500; // 500ms, debe coincidir con duration-500 en CSS
+        const TRANSITION_DELAY = 50; // Pequeño retraso para que el navegador registre el cambio de clase
+
+        // --- Utilidades ---
+        function showNotification(message, isSuccess = true) {
+            const notificationEl = document.getElementById('notification');
+            notificationEl.textContent = message;
+            notificationEl.className = `fixed top-5 right-5 ${isSuccess ? 'bg-green-600' : 'bg-red-600'} text-white p-4 rounded-lg shadow-2xl z-50 transition-opacity duration-500 opacity-100 block`;
+            
+            setTimeout(() => {
+                notificationEl.style.opacity = '0';
+                setTimeout(() => notificationEl.classList.add('hidden'), 500);
+            }, 3000);
+        }
+
+        function formatPrice(price) {
+            const parts = price.split('.');
+            return `<span class="text-xl">€</span>${parts[0]}.<span class="text-2xl">${parts[1] || '00'}</span>`;
+        }
+
+        // --- Funciones de Navegación y Vistas con Transición ---
+        
+        // Función para establecer la vista inicial
+        function checkInitialView() {
+            // Asegura que las vistas no iniciales estén ocultas y en opacidad 0
+            document.getElementById('catalogView').classList.add('hidden', 'opacity-0');
+            document.getElementById('detailView').classList.add('hidden', 'opacity-0');
+            document.getElementById('introView').classList.remove('hidden');
+            document.getElementById('introView').classList.add('opacity-100'); // Asegura visibilidad inicial
+            document.getElementById('mainHeader').classList.add('hidden'); 
+            
+            const video = document.getElementById('video-bg');
+            if (video) {
+                video.play().catch(error => {
+                    console.log("Autoplay prevented:", error);
+                });
+            }
+        }
+        
+        // 1. Entrar al sitio (de Intro a Catálogo)
+        function enterSite() {
+            const intro = document.getElementById('introView');
+            const catalog = document.getElementById('catalogView');
+
+            // 1. Fade Out Intro
+            intro.classList.remove('opacity-100');
+            intro.classList.add('opacity-0');
+
+            setTimeout(() => {
+                // 2. Hide Intro, Show Header, Show Catalog (Hidden state)
+                intro.classList.add('hidden');
+                document.getElementById('mainHeader').classList.remove('hidden');
+                catalog.classList.remove('hidden');
+
+                // 3. Fade In Catalog
+                setTimeout(() => {
+                    catalog.classList.remove('opacity-0');
+                    catalog.classList.add('opacity-100');
+                }, TRANSITION_DELAY); 
+            }, TRANSITION_DURATION);
+        }
+
+        // 2. Mostrar vista de Detalle (de Catálogo a Detalle)
+        function selectProduct(name, price, description, color, skuRef) {
+            const catalog = document.getElementById('catalogView');
+            const detail = document.getElementById('detailView');
+
+            // 1. Fade Out Catalog
+            catalog.classList.remove('opacity-100');
+            catalog.classList.add('opacity-0');
+
+            // Inyectar datos (debe hacerse antes de mostrar la nueva vista)
+            selectedProductPrice = parseFloat(price);
+            document.getElementById('detail-name').textContent = name;
+            document.getElementById('detail-description').textContent = description;
+            const formattedPrice = formatPrice(price);
+            document.getElementById('detail-price').innerHTML = formattedPrice;
+            document.getElementById('box-price').innerHTML = formattedPrice;
+            document.getElementById('detail-product-name').value = name;
+            document.getElementById('detail-sku-ref').value = skuRef;
+            document.getElementById('product-image').querySelector('p').textContent = `[IMAGEN DE ${name.toUpperCase()}]`;
+            document.getElementById('size-selector').value = 'M';
+            document.getElementById('quantity-selector').value = '1';
+
+            setTimeout(() => {
+                // 2. Hide Catalog, Show Detail (Hidden state)
+                catalog.classList.add('hidden');
+                detail.classList.remove('hidden');
+                
+                // 3. Fade In Detail
+                setTimeout(() => {
+                    detail.classList.remove('opacity-0');
+                    detail.classList.add('opacity-100');
+                }, TRANSITION_DELAY);
+            }, TRANSITION_DURATION);
+        }
+
+        // 3. Volver a la vista de Catálogo (de Detalle a Catálogo)
+        function backToCatalog() {
+            const detail = document.getElementById('detailView');
+            const catalog = document.getElementById('catalogView');
+            const intro = document.getElementById('introView');
+
+            // Asegurar que no se muestre el Intro al regresar desde el Catálogo/Detalle
+            intro.classList.add('hidden');
+            
+            const currentView = detail.classList.contains('opacity-100') ? detail : catalog;
+            const nextView = catalog;
+
+            // 1. Fade Out Current View
+            currentView.classList.remove('opacity-100');
+            currentView.classList.add('opacity-0');
+
+            setTimeout(() => {
+                // 2. Hide Current View, Show Next View (Catalog, in hidden state)
+                currentView.classList.add('hidden');
+                nextView.classList.remove('hidden');
+
+                // 3. Fade In Catalog
+                setTimeout(() => {
+                    nextView.classList.remove('opacity-0');
+                    nextView.classList.add('opacity-100');
+                }, TRANSITION_DELAY);
+            }, TRANSITION_DURATION);
+        }
+
+
+        // --- Funciones de Compra y Carrito ---
+        
+        function addToCart() {
+            const quantity = parseInt(document.getElementById('quantity-selector').value);
+            const size = document.getElementById('size-selector').value;
+            const name = document.getElementById('detail-product-name').value;
+
+            cartCount += quantity;
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            showNotification(`Se añadieron ${quantity} unidades (Talla ${size}) de ${name} al carrito.`, true);
+        }
+        
+        function openCheckoutModal() {
+            const quantity = parseInt(document.getElementById('quantity-selector').value);
+            const total = (selectedProductPrice * quantity).toFixed(2);
+            
+            document.getElementById('checkout-total-price').textContent = `€${total}`;
+
+            const modal = document.getElementById('checkoutModal');
+            const content = document.getElementById('modalContent');
+            modal.style.display = 'flex';
+            
+            setTimeout(() => {
+                content.classList.remove('modal-enter');
+                content.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('checkoutModal');
+            const content = document.getElementById('modalContent');
+            
+            content.classList.remove('modal-enter-active');
+            content.classList.add('modal-enter');
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+                content.classList.remove('modal-enter'); 
+                content.classList.add('modal-enter-active'); 
+            }, 300);
+        }
+        
+        async function sendEmailNotification(fullName, email, productName, size, quantity, address) {
+            console.log("--- SIMULACIÓN DE ENVÍO DE CORREO ---");
+            console.log(`Destinatario: ${email} (${fullName})`);
+            
+            try {
+                await new Promise(resolve => setTimeout(resolve, 1500)); 
+                console.log("Simulación de API de correo: OK. Correo enviado.");
+                return true; 
+            } catch (error) {
+                console.error("Simulación de API de correo: Falla.", error);
+                return false; 
+            }
+        }
+
+
+        // Lógica para Procesar la Compra
+        document.getElementById('purchaseForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); 
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value; 
+            const address = document.getElementById('address').value;
+            const quantity = document.getElementById('quantity-selector').value;
+            const size = document.getElementById('size-selector').value;
+            const name = document.getElementById('detail-product-name').value;
+            const total = document.getElementById('checkout-total-price').textContent; 
+            
+            if (!fullName || !email || !address) {
+                showNotification('Por favor, completa todos los campos del formulario.', false);
+                return;
+            }
+
+            closeModal();
+            
+            showNotification('Procesando pago y enviando confirmación...', true);
+            const emailSent = await sendEmailNotification(fullName, email, name, size, quantity, address);
+
+            if (emailSent) {
+                showNotification(`¡Compra Exitosa! Un email de confirmación (Total: ${total}) fue enviado a ${email}.`, true);
+            } else {
+                 showNotification('Compra procesada, pero falló el envío del correo de confirmación.', false);
+            }
+            
+            cartCount = 0;
+            document.getElementById('cart-count').textContent = cartCount;
+            // Espera a que la notificación termine, luego transiciona al catálogo
+            setTimeout(backToCatalog, 4000); 
+        });
+        
+    </script>
+</body>
+</html>
