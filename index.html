@@ -49,7 +49,7 @@
         <div class="px-3 py-1 flex items-center justify-between space-x-2 text-sm">
             <!-- Logo y Ubicación -->
             <div class="flex items-center space-x-2 flex-shrink-0">
-                <!-- LOGO SASSY TRASH con Icono de Papelera -->
+                <!-- LOGO SASSY TRASH con Icono de Papelera (Regresa al Catálogo) -->
                 <a href="#" onclick="backToCatalog()" class="flex items-center text-xl font-extrabold p-1 border border-transparent hover:border-gray-500 rounded space-x-1">
                     <i data-lucide="trash-2" class="w-6 h-6 text-[#60A5FA]"></i>
                     <span class="text-white">SASSY </span><span class="text-[#60A5FA] font-normal">TRASH</span>
@@ -83,13 +83,21 @@
         </div>
 
         <!-- Barra de Categorías (2da Fila) -->
-        <nav class="bg-[#1F2937] text-white px-3 py-1 flex space-x-4 text-xs font-semibold">
-            <a href="#" onclick="backToCatalog()" class="p-1 border border-transparent hover:border-gray-500 flex items-center rounded">
-                <i data-lucide="menu" class="w-4 h-4 mr-1"></i> Todo
+        <nav class="bg-[#1F2937] text-white px-3 py-1 flex justify-between items-center text-xs font-semibold">
+            <div id="category-navigation" class="flex space-x-4">
+                <a href="#" onclick="filterCatalog('all')" class="category-link p-1 border border-transparent hover:border-gray-500 flex items-center rounded">
+                    <i data-lucide="menu" class="w-4 h-4 mr-1"></i> Todo
+                </a>
+                <a href="#" onclick="filterCatalog('Playeras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Playeras</a>
+                <a href="#" onclick="filterCatalog('Hoodies')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Hoodies</a>
+                <a href="#" onclick="filterCatalog('Gorras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Gorras</a>
+                <a href="#" onclick="filterCatalog('Pantalón')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Pantalón</a>
+            </div>
+            
+            <!-- Link para regresar al IntroView (NUEVO) -->
+            <a href="#" onclick="backToIntro()" class="p-1 border border-transparent hover:border-red-500 rounded text-red-400 hover:text-red-300 flex items-center">
+                <i data-lucide="log-out" class="w-4 h-4 mr-1"></i> Salir / Inicio
             </a>
-            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Lanzamientos</a>
-            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Accesorios</a>
-            <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded">Sassy Prime</a>
         </nav>
     </header>
 
@@ -134,7 +142,6 @@
     </div>
     
     <!-- 3. VISTA PRINCIPAL DEL CATÁLOGO (Inicialmente oculta) -->
-    <!-- Se añadieron clases de transición para el fundido -->
     <div id="catalogView" class="container mx-auto mt-8 px-4 pb-12 hidden transition-opacity duration-500 opacity-0">
         
         <!-- Título de la Colección (Yeezy Style: grande, centrado y en mayúsculas) -->
@@ -143,114 +150,13 @@
         </h1>
 
         <!-- Grid de Productos (Amazon Style: estructura de catálogo) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-
-            <!-- Card 1: Sudadera Oversize -->
-            <a href="#" onclick="selectProduct('Sudadera Oversize V3', '99.99', 'Sudadera con capucha, 450GSM. Algodón pesado de la más alta calidad. Corte oversize y hombros caídos, minimalismo puro.', 'Void Black', 'TRSH-OVRSZ-V3')" 
-               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
-                <!-- Image Placeholder -->
-                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
-                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
-                        [IMAGEN DE SUDADERA OVERSIZE]
-                    </p>
-                </div>
-                
-                <!-- Info -->
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
-                    Sudadera V3
-                </h2>
-                <p class="text-sm text-gray-400 mb-2">
-                    Void Black
-                </p>
-                <p class="text-xl text-[#10B981] font-semibold">
-                    €99.<span class="text-lg">99</span>
-                </p>
-                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
-                    VER PRODUCTO
-                </button>
-            </a>
-
-            <!-- Card 2: Camiseta Heavyweight -->
-            <a href="#" onclick="selectProduct('Camiseta Heavyweight V4', '49.99', 'Camiseta de algodón grueso (300GSM) con caída perfecta. Ajuste relajado y minimalista, ideal para layering.', 'Dirty White', 'TRSH-TEE-V4')"
-               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
-                <!-- Image Placeholder -->
-                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
-                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
-                        [IMAGEN DE CAMISETA MINIMALISTA]
-                    </p>
-                </div>
-                
-                <!-- Info -->
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
-                    Camiseta V4
-                </h2>
-                <p class="text-sm text-gray-400 mb-2">
-                    Dirty White
-                </p>
-                <p class="text-xl text-[#10B981] font-semibold">
-                    €49.<span class="text-lg">99</span>
-                </p>
-                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
-                    VER PRODUCTO
-                </button>
-            </a>
-            
-            <!-- Card 3: Pantalón de Chándal -->
-            <a href="#" onclick="selectProduct('Pantalón Chándal V2', '119.99', 'Pantalón de chándal pesado con puños elásticos. Corte cónico y ajuste cómodo. Logo sutil bordado.', 'Stone Grey', 'TRSH-PANT-V2')"
-               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
-                <!-- Image Placeholder -->
-                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
-                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
-                        [IMAGEN DE PANTALÓN CHÁNDAL]
-                    </p>
-                </div>
-                
-                <!-- Info -->
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
-                    Pantalón V2
-                </h2>
-                <p class="text-sm text-gray-400 mb-2">
-                    Stone Grey
-                </p>
-                <p class="text-xl text-[#10B981] font-semibold">
-                    €119.<span class="text-lg">99</span>
-                </p>
-                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
-                    VER PRODUCTO
-                </button>
-            </a>
-
-            <!-- Card 4: Gorra Logotipo -->
-            <a href="#" onclick="selectProduct('Gorra Logotipo V1', '29.99', 'Gorra de béisbol de seis paneles. Algodón con lavado vintage y logo bordado. Talla única con ajuste de correa.', 'Vintage Navy', 'TRSH-HAT-V1')"
-               class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
-                <!-- Image Placeholder -->
-                <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
-                    <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
-                        [IMAGEN DE GORRA]
-                    </p>
-                </div>
-                
-                <!-- Info -->
-                <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
-                    Gorra Logo
-                </h2>
-                <p class="text-sm text-gray-400 mb-2">
-                    Vintage Navy
-                </p>
-                <p class="text-xl text-[#10B981] font-semibold">
-                    €29.<span class="text-lg">99</span>
-                </p>
-                <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
-                    VER PRODUCTO
-                </button>
-            </a>
-            
+        <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Productos renderizados aquí por JavaScript (renderCatalog) -->
         </div>
         
     </div>
     
     <!-- 4. VISTA DE DETALLE DEL PRODUCTO (Inicialmente oculta) -->
-    <!-- Se añadieron clases de transición para el fundido -->
     <div id="detailView" class="container mx-auto mt-4 px-4 pb-12 hidden transition-opacity duration-500 opacity-0">
         
         <!-- Botón para volver al catálogo -->
@@ -438,6 +344,16 @@
         const TRANSITION_DURATION = 500; // 500ms, debe coincidir con duration-500 en CSS
         const TRANSITION_DELAY = 50; // Pequeño retraso para que el navegador registre el cambio de clase
 
+        // --- Data Model para el Catálogo ---
+        const allProducts = [
+            { id: 'TRSH-OVRSZ-V3', name: 'Sudadera Oversize V3', price: '99.99', description: 'Sudadera con capucha, 450GSM. Algodón pesado de la más alta calidad. Corte oversize y hombros caídos, minimalismo puro.', color: 'Void Black', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA OVERSIZE' },
+            { id: 'TRSH-TEE-V4', name: 'Camiseta Heavyweight V4', price: '49.99', description: 'Camiseta de algodón grueso (300GSM) con caída perfecta. Ajuste relajado y minimalista, ideal para layering.', color: 'Dirty White', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA MINIMALISTA' },
+            { id: 'TRSH-PANT-V2', name: 'Pantalón Chándal V2', price: '119.99', description: 'Pantalón de chándal pesado con puños elásticos. Corte cónico y ajuste cómodo. Logo sutil bordado.', color: 'Stone Grey', category: 'Pantalón', imageText: 'IMAGEN DE PANTALÓN CHÁNDAL' },
+            { id: 'TRSH-HAT-V1', name: 'Gorra Logotipo V1', price: '29.99', description: 'Gorra de béisbol de seis paneles. Algodón con lavado vintage y logo bordado. Talla única con ajuste de correa.', color: 'Vintage Navy', category: 'Gorras', imageText: 'IMAGEN DE GORRA' },
+            { id: 'TRSH-TEE-V5', name: 'Camiseta Básica V5', price: '39.99', description: 'Camiseta de algodón estándar con ajuste regular. Perfecta para el día a día.', color: 'Ash Grey', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA GRIS' },
+            { id: 'TRSH-HOODIE-Z', name: 'Sudadera Cremallera', price: '109.99', description: 'Sudadera con cremallera completa, 400GSM. Ideal para clima variable.', color: 'Charcoal', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA ZIP' }
+        ];
+
         // --- Utilidades ---
         function showNotification(message, isSuccess = true) {
             const notificationEl = document.getElementById('notification');
@@ -455,15 +371,64 @@
             return `<span class="text-xl">€</span>${parts[0]}.<span class="text-2xl">${parts[1] || '00'}</span>`;
         }
 
+        // --- Catalog Rendering Functions ---
+
+        function renderCatalog(products) {
+            const container = document.getElementById('product-grid');
+            let html = '';
+
+            if (!container) return; 
+
+            products.forEach(p => {
+                html += `
+                    <a href="#" onclick="selectProduct('${p.id}')" 
+                       class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
+                        <!-- Image Placeholder -->
+                        <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
+                            <p class="text-xs text-gray-500 uppercase tracking-widest p-4 text-center">
+                                [${p.imageText}]
+                            </p>
+                        </div>
+                        
+                        <!-- Info -->
+                        <h2 class="text-lg font-bold text-white uppercase tracking-wider mb-1 leading-tight">
+                            ${p.name}
+                        </h2>
+                        <p class="text-sm text-gray-400 mb-2">
+                            ${p.color}
+                        </p>
+                        <p class="text-xl text-[#10B981] font-semibold">
+                            €${p.price.split('.')[0]}.<span class="text-lg">${p.price.split('.')[1] || '00'}</span>
+                        </p>
+                        <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
+                            VER PRODUCTO
+                        </button>
+                    </a>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function filterCatalog(category) {
+            let filteredProducts;
+            if (category === 'all') {
+                filteredProducts = allProducts;
+            } else {
+                filteredProducts = allProducts.filter(p => p.category === category);
+            }
+            renderCatalog(filteredProducts);
+            showNotification(`Mostrando ${filteredProducts.length} productos en: ${category === 'all' ? 'Todo' : category}`, true);
+        }
+        
         // --- Funciones de Navegación y Vistas con Transición ---
         
         // Función para establecer la vista inicial
         function checkInitialView() {
-            // Asegura que las vistas no iniciales estén ocultas y en opacidad 0
             document.getElementById('catalogView').classList.add('hidden', 'opacity-0');
             document.getElementById('detailView').classList.add('hidden', 'opacity-0');
             document.getElementById('introView').classList.remove('hidden');
-            document.getElementById('introView').classList.add('opacity-100'); // Asegura visibilidad inicial
+            document.getElementById('introView').classList.add('opacity-100');
             document.getElementById('mainHeader').classList.add('hidden'); 
             
             const video = document.getElementById('video-bg');
@@ -488,6 +453,7 @@
                 intro.classList.add('hidden');
                 document.getElementById('mainHeader').classList.remove('hidden');
                 catalog.classList.remove('hidden');
+                renderCatalog(allProducts); // Renderizar catálogo completo
 
                 // 3. Fade In Catalog
                 setTimeout(() => {
@@ -498,7 +464,13 @@
         }
 
         // 2. Mostrar vista de Detalle (de Catálogo a Detalle)
-        function selectProduct(name, price, description, color, skuRef) {
+        function selectProduct(id) {
+            const product = allProducts.find(p => p.id === id);
+            if (!product) {
+                showNotification('Error: Producto no encontrado.', false);
+                return;
+            }
+            
             const catalog = document.getElementById('catalogView');
             const detail = document.getElementById('detailView');
 
@@ -506,16 +478,16 @@
             catalog.classList.remove('opacity-100');
             catalog.classList.add('opacity-0');
 
-            // Inyectar datos (debe hacerse antes de mostrar la nueva vista)
-            selectedProductPrice = parseFloat(price);
-            document.getElementById('detail-name').textContent = name;
-            document.getElementById('detail-description').textContent = description;
-            const formattedPrice = formatPrice(price);
+            // Inyectar datos
+            selectedProductPrice = parseFloat(product.price);
+            document.getElementById('detail-name').textContent = product.name.toUpperCase();
+            document.getElementById('detail-description').textContent = product.description;
+            const formattedPrice = formatPrice(product.price);
             document.getElementById('detail-price').innerHTML = formattedPrice;
             document.getElementById('box-price').innerHTML = formattedPrice;
-            document.getElementById('detail-product-name').value = name;
-            document.getElementById('detail-sku-ref').value = skuRef;
-            document.getElementById('product-image').querySelector('p').textContent = `[IMAGEN DE ${name.toUpperCase()}]`;
+            document.getElementById('detail-product-name').value = product.name;
+            document.getElementById('detail-sku-ref').value = product.id;
+            document.getElementById('product-image').querySelector('p').textContent = `[IMAGEN DE ${product.name.toUpperCase()}]`;
             document.getElementById('size-selector').value = 'M';
             document.getElementById('quantity-selector').value = '1';
 
@@ -536,10 +508,6 @@
         function backToCatalog() {
             const detail = document.getElementById('detailView');
             const catalog = document.getElementById('catalogView');
-            const intro = document.getElementById('introView');
-
-            // Asegurar que no se muestre el Intro al regresar desde el Catálogo/Detalle
-            intro.classList.add('hidden');
             
             const currentView = detail.classList.contains('opacity-100') ? detail : catalog;
             const nextView = catalog;
@@ -552,11 +520,39 @@
                 // 2. Hide Current View, Show Next View (Catalog, in hidden state)
                 currentView.classList.add('hidden');
                 nextView.classList.remove('hidden');
+                renderCatalog(allProducts); // Asegurar que el catálogo completo se muestre al volver
 
                 // 3. Fade In Catalog
                 setTimeout(() => {
                     nextView.classList.remove('opacity-0');
                     nextView.classList.add('opacity-100');
+                }, TRANSITION_DELAY);
+            }, TRANSITION_DURATION);
+        }
+
+        // 4. Volver a la vista de Introducción (NUEVO)
+        function backToIntro() {
+            const detail = document.getElementById('detailView');
+            const catalog = document.getElementById('catalogView');
+            const intro = document.getElementById('introView');
+
+            const currentView = detail.classList.contains('opacity-100') ? detail : catalog;
+
+            // 1. Fade Out Current View
+            currentView.classList.remove('opacity-100');
+            currentView.classList.add('opacity-0');
+            document.getElementById('mainHeader').classList.add('hidden');
+
+            setTimeout(() => {
+                // 2. Hide Current View, Show Intro (Hidden state)
+                currentView.classList.add('hidden');
+                intro.classList.remove('hidden');
+
+                // 3. Fade In Intro
+                setTimeout(() => {
+                    intro.classList.remove('opacity-0');
+                    intro.classList.add('opacity-100');
+                    document.getElementById('video-bg').play().catch(error => console.log("Autoplay prevented:", error));
                 }, TRANSITION_DELAY);
             }, TRANSITION_DURATION);
         }
