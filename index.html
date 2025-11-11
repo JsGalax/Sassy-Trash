@@ -42,7 +42,7 @@
     <!-- Incluir iconos simples de Lucide para la barra superior -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 </head>
-<body onload="lucide.createIcons(); checkInitialView();">
+<body onload="lucide.createIcons(); checkInitialView(); initApp();">
 
     <!-- 1. Barra de Navegación Superior (Sassy Trash Header) -->
     <header id="mainHeader" class="bg-[#111827] text-white sticky top-0 z-50 hidden">
@@ -50,13 +50,13 @@
             <!-- Logo y Ubicación -->
             <div class="flex items-center space-x-2 flex-shrink-0">
                 <!-- LOGO SASSY TRASH con Icono de Papelera (Regresa al Catálogo) -->
-                <a href="#" onclick="backToCatalog()" class="flex items-center text-xl font-extrabold p-1 border border-transparent hover:border-gray-500 rounded space-x-1">
+                <a href="#" onclick="window.backToCatalog()" class="flex items-center text-xl font-extrabold p-1 border border-transparent hover:border-gray-500 rounded space-x-1">
                     <i data-lucide="trash-2" class="w-6 h-6 text-[#60A5FA]"></i>
                     <span class="text-white">SASSY </span><span class="text-[#60A5FA] font-normal">TRASH</span>
                 </a>
                 <a href="#" class="text-gray-400 hover:text-white flex items-center p-1 border border-transparent hover:border-gray-500 rounded hidden sm:flex">
                     <i data-lucide="map-pin" class="w-4 h-4 mr-1"></i>
-                    Enviar a <br><span class="font-bold text-sm">España</span>
+                    Usuario: <span id="user-id-display" class="font-bold text-xs ml-1">Cargando...</span>
                 </a>
             </div>
 
@@ -71,10 +71,10 @@
             <!-- Íconos de Usuario y Carrito -->
             <div class="flex items-center space-x-3 text-sm flex-shrink-0">
                 <a href="#" class="p-1 border border-transparent hover:border-gray-500 rounded hidden sm:block">
-                    <p class="text-xs">Hola, identifícate</p>
-                    <p class="font-bold">Cuenta y Listas</p>
+                    <p class="text-xs">Hola, cliente</p>
+                    <p class="font-bold">Mi Cuenta</p>
                 </a>
-                <a href="#" class="relative p-1 border border-transparent hover:border-gray-500 rounded">
+                <a href="#" class="relative p-1 border border-transparent hover:border-gray-500 rounded" onclick="window.showNotification('Función de vista de carrito no implementada. Usa "Comprar ya".', false)">
                     <i data-lucide="shopping-cart" class="w-7 h-7 text-[#60A5FA]"></i>
                     <span id="cart-count" class="absolute top-0 right-0 text-white font-bold text-lg bg-red-600 rounded-full px-1 text-xs">0</span>
                     <p class="text-xs mt-[-5px]">Carrito</p>
@@ -85,17 +85,17 @@
         <!-- Barra de Categorías (2da Fila) -->
         <nav class="bg-[#1F2937] text-white px-3 py-1 flex justify-between items-center text-xs font-semibold">
             <div id="category-navigation" class="flex space-x-4">
-                <a href="#" onclick="filterCatalog('all')" class="category-link p-1 border border-transparent hover:border-gray-500 flex items-center rounded">
+                <a href="#" onclick="window.filterCatalog('all')" class="category-link p-1 border border-transparent hover:border-gray-500 flex items-center rounded">
                     <i data-lucide="menu" class="w-4 h-4 mr-1"></i> Todo
                 </a>
-                <a href="#" onclick="filterCatalog('Playeras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Playeras</a>
-                <a href="#" onclick="filterCatalog('Hoodies')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Hoodies</a>
-                <a href="#" onclick="filterCatalog('Gorras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Gorras</a>
-                <a href="#" onclick="filterCatalog('Pantalón')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Pantalón</a>
+                <a href="#" onclick="window.filterCatalog('Playeras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Playeras</a>
+                <a href="#" onclick="window.filterCatalog('Hoodies')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Hoodies</a>
+                <a href="#" onclick="window.filterCatalog('Gorras')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Gorras</a>
+                <a href="#" onclick="window.filterCatalog('Pantalón')" class="category-link p-1 border border-transparent hover:border-gray-500 rounded">Pantalón</a>
             </div>
             
-            <!-- Link para regresar al IntroView (NUEVO) -->
-            <a href="#" onclick="backToIntro()" class="p-1 border border-transparent hover:border-red-500 rounded text-red-400 hover:text-red-300 flex items-center">
+            <!-- Link para regresar al IntroView -->
+            <a href="#" onclick="window.backToIntro()" class="p-1 border border-transparent hover:border-red-500 rounded text-red-400 hover:text-red-300 flex items-center">
                 <i data-lucide="log-out" class="w-4 h-4 mr-1"></i> Salir / Inicio
             </a>
         </nav>
@@ -116,7 +116,7 @@
             <h1 class="text-6xl sm:text-7xl font-extrabold text-[#60A5FA] uppercase tracking-widest mb-8 border-b border-[#60A5FA]/50 pb-2">
                 ESSENTIALS
             </h1>
-            <button onclick="enterSite()" class="mt-4 px-12 py-4 bg-white text-black font-bold text-lg uppercase tracking-widest rounded-full transition-all duration-300 hover:bg-[#60A5FA] hover:text-white shadow-xl hover:shadow-[#60A5FA]/50">
+            <button onclick="window.enterSite()" class="mt-4 px-12 py-4 bg-white text-black font-bold text-lg uppercase tracking-widest rounded-full transition-all duration-300 hover:bg-[#60A5FA] hover:text-white shadow-xl hover:shadow-[#60A5FA]/50">
                 ENTRAR A LA COLECCIÓN
             </button>
             
@@ -151,7 +151,7 @@
 
         <!-- Grid de Productos (Amazon Style: estructura de catálogo) -->
         <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-            <!-- Productos renderizados aquí por JavaScript (renderCatalog) -->
+            <p class="col-span-4 text-center text-gray-400">Cargando productos...</p>
         </div>
         
     </div>
@@ -160,7 +160,7 @@
     <div id="detailView" class="container mx-auto mt-4 px-4 pb-12 hidden transition-opacity duration-500 opacity-0">
         
         <!-- Botón para volver al catálogo -->
-        <a href="#" onclick="backToCatalog()" class="flex items-center text-sm text-gray-400 hover:text-white mb-6">
+        <a href="#" onclick="window.backToCatalog()" class="flex items-center text-sm text-gray-400 hover:text-white mb-6">
             <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
             Volver al Catálogo
         </a>
@@ -256,11 +256,11 @@
                 </div>
 
                 <!-- Botones de Compra (CTA) -->
-                <button onclick="addToCart()"
+                <button onclick="window.addToCart()"
                     class="w-full py-2 bg-[#60A5FA] text-white font-semibold rounded-lg shadow transition hover:bg-[#3B82F6]">
                     Añadir al carrito
                 </button>
-                <button onclick="openCheckoutModal()"
+                <button onclick="window.openCheckoutModal()"
                     class="w-full py-2 bg-[#3B82F6] text-white font-semibold rounded-lg shadow transition hover:bg-[#1D4ED8]">
                     Comprar ya (Checkout)
                 </button>
@@ -301,12 +301,14 @@
             
             <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
                 <h2 class="text-2xl font-bold text-white uppercase tracking-wider">Finalizar Compra</h2>
-                <button onclick="closeModal()" class="text-gray-400 hover:text-[#60A5FA]">
+                <button onclick="window.closeModal()" class="text-gray-400 hover:text-[#60A5FA]">
                     <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
 
             <form id="purchaseForm" class="space-y-4">
+                <!-- Información de Envío -->
+                <h3 class="text-lg font-bold text-white mt-4 border-b border-gray-600 pb-2">1. Datos de Envío</h3>
                 <div>
                     <label for="fullName" class="block text-sm font-medium text-gray-400 mb-1">Nombre Completo</label>
                     <input type="text" id="fullName" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]">
@@ -319,15 +321,35 @@
                     <label for="address" class="block text-sm font-medium text-gray-400 mb-1">Dirección de Envío</label>
                     <input type="text" id="address" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]">
                 </div>
-                
+
+                <!-- Información de Pago (Simulación de Tarjeta) -->
+                <h3 class="text-lg font-bold text-white mt-6 border-b border-gray-600 pb-2">2. Datos de Pago</h3>
+                <div>
+                    <label for="cardNumber" class="block text-sm font-medium text-gray-400 mb-1">Número de Tarjeta</label>
+                    <input type="text" id="cardNumber" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]" placeholder="XXXX XXXX XXXX XXXX" pattern="\d{16}" title="Debe contener 16 dígitos.">
+                </div>
+                <div class="flex space-x-4">
+                    <div class="w-1/2">
+                        <label for="expiryDate" class="block text-sm font-medium text-gray-400 mb-1">Fecha de Caducidad (MM/AA)</label>
+                        <input type="text" id="expiryDate" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]" placeholder="MM/AA" pattern="(0[1-9]|1[0-2])\/\d{2}">
+                    </div>
+                    <div class="w-1/2">
+                        <label for="cvv" class="block text-sm font-medium text-gray-400 mb-1">CVV</label>
+                        <input type="text" id="cvv" required class="w-full p-3 rounded-lg bg-[#111827] border border-gray-700 text-white focus:ring-[#60A5FA] focus:border-[#60A5FA]" placeholder="XXX" pattern="\d{3,4}">
+                    </div>
+                </div>
+
+                <!-- Resumen de Pedido -->
                 <div class="border-t border-gray-700 pt-4 mt-6">
-                    <p class="text-lg font-bold text-white">Total a Pagar: <span id="checkout-total-price" class="text-[#10B981]">€0.00</span></p>
+                    <p class="text-lg font-bold text-white">Total del Carrito: <span id="checkout-total-price" class="text-[#10B981]">€0.00</span></p>
+                    <p class="text-sm text-gray-400">Artículo(s): <span id="checkout-total-items">0</span></p>
                 </div>
 
                 <button type="submit" 
                     class="w-full py-3 bg-[#60A5FA] text-white font-bold uppercase rounded-lg shadow-lg transition hover:bg-[#3B82F6] mt-4">
-                    Confirmar Pago y Envío
+                    Confirmar Compra y Pagar
                 </button>
+                <p class="text-xs text-gray-500 text-center pt-2">El pago será SIMULADO. No se procesará una transacción real.</p>
             </form>
         </div>
     </div>
@@ -336,26 +358,118 @@
     <div id="notification" class="fixed top-5 right-5 bg-black text-white p-4 rounded-lg shadow-2xl z-50 transition-opacity duration-500 hidden opacity-0"></div>
 
 
-    <!-- Script de funciones de simulación de navegación y compra -->
-    <script>
-        // --- Variables Globales y Constantes de Transición ---
-        let cartCount = 0;
-        let selectedProductPrice = 0; 
-        const TRANSITION_DURATION = 500; // 500ms, debe coincidir con duration-500 en CSS
-        const TRANSITION_DELAY = 50; // Pequeño retraso para que el navegador registre el cambio de clase
+    <!-- Script de Firebase y funciones de lógica de negocio -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, where, getDocs, runTransaction, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // setLogLevel('Debug'); // Descomentar para ver logs de Firestore
 
-        // --- Data Model para el Catálogo ---
+        // --- Variables Globales de Firebase (Lectura Obligatoria del Entorno) ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let db;
+        let auth;
+        let userId = 'loading'; 
+        let isFirebaseReady = false;
+        let unsubscribeCart = null; 
+        
+        // --- Variables de Estado de la Aplicación ---
+        let selectedProductPrice = 0; 
+        let currentCartItems = []; // Almacena el estado del carrito de Firestore
+        
+        const TRANSITION_DURATION = 500; 
+        const TRANSITION_DELAY = 50; 
+
+        // --- DATA MODEL (Productos) ---
         const allProducts = [
-            { id: 'TRSH-OVRSZ-V3', name: 'Sudadera Oversize V3', price: '99.99', description: 'Sudadera con capucha, 450GSM. Algodón pesado de la más alta calidad. Corte oversize y hombros caídos, minimalismo puro.', color: 'Void Black', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA OVERSIZE' },
-            { id: 'TRSH-TEE-V4', name: 'Camiseta Heavyweight V4', price: '49.99', description: 'Camiseta de algodón grueso (300GSM) con caída perfecta. Ajuste relajado y minimalista, ideal para layering.', color: 'Dirty White', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA MINIMALISTA' },
-            { id: 'TRSH-PANT-V2', name: 'Pantalón Chándal V2', price: '119.99', description: 'Pantalón de chándal pesado con puños elásticos. Corte cónico y ajuste cómodo. Logo sutil bordado.', color: 'Stone Grey', category: 'Pantalón', imageText: 'IMAGEN DE PANTALÓN CHÁNDAL' },
-            { id: 'TRSH-HAT-V1', name: 'Gorra Logotipo V1', price: '29.99', description: 'Gorra de béisbol de seis paneles. Algodón con lavado vintage y logo bordado. Talla única con ajuste de correa.', color: 'Vintage Navy', category: 'Gorras', imageText: 'IMAGEN DE GORRA' },
-            { id: 'TRSH-TEE-V5', name: 'Camiseta Básica V5', price: '39.99', description: 'Camiseta de algodón estándar con ajuste regular. Perfecta para el día a día.', color: 'Ash Grey', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA GRIS' },
-            { id: 'TRSH-HOODIE-Z', name: 'Sudadera Cremallera', price: '109.99', description: 'Sudadera con cremallera completa, 400GSM. Ideal para clima variable.', color: 'Charcoal', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA ZIP' }
+            { id: 'TRSH-OVRSZ-V3', name: 'Sudadera Oversize V3', price: 99.99, description: 'Sudadera con capucha, 450GSM. Algodón pesado de la más alta calidad. Corte oversize y hombros caídos, minimalismo puro.', color: 'Void Black', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA OVERSIZE' },
+            { id: 'TRSH-TEE-V4', name: 'Camiseta Heavyweight V4', price: 49.99, description: 'Camiseta de algodón grueso (300GSM) con caída perfecta. Ajuste relajado y minimalista, ideal para layering.', color: 'Dirty White', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA MINIMALISTA' },
+            { id: 'TRSH-PANT-V2', name: 'Pantalón Chándal V2', price: 119.99, description: 'Pantalón de chándal pesado con puños elásticos. Corte cónico y ajuste cómodo. Logo sutil bordado.', color: 'Stone Grey', category: 'Pantalón', imageText: 'IMAGEN DE PANTALÓN CHÁNDAL' },
+            { id: 'TRSH-HAT-V1', name: 'Gorra Logotipo V1', price: 29.99, description: 'Gorra de béisbol de seis paneles. Algodón con lavado vintage y logo bordado. Talla única con ajuste de correa.', color: 'Vintage Navy', category: 'Gorras', imageText: 'IMAGEN DE GORRA' },
+            { id: 'TRSH-TEE-V5', name: 'Camiseta Básica V5', price: 39.99, description: 'Camiseta de algodón estándar con ajuste regular. Perfecta para el día a día.', color: 'Ash Grey', category: 'Playeras', imageText: 'IMAGEN DE CAMISETA GRIS' },
+            { id: 'TRSH-HOODIE-Z', name: 'Sudadera Cremallera', price: 109.99, description: 'Sudadera con cremallera completa, 400GSM. Ideal para clima variable.', color: 'Charcoal', category: 'Hoodies', imageText: 'IMAGEN DE SUDADERA ZIP' }
         ];
 
-        // --- Utilidades ---
-        function showNotification(message, isSuccess = true) {
+        // --- FIREBASE INITIALIZATION AND AUTH ---
+
+        window.initApp = async () => {
+            if (!firebaseConfig) {
+                window.showNotification('Error: Configuración de Firebase no disponible.', false);
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Autenticación: Usar token custom o anónimo
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                // Esperar el estado de autenticación
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        isFirebaseReady = true;
+                        document.getElementById('user-id-display').textContent = userId;
+                        window.showNotification('Conexión y autenticación exitosa. Cargando carrito...', true);
+                        
+                        // Iniciar escucha del carrito
+                        if (!unsubscribeCart) {
+                            startCartListener();
+                        }
+                        window.renderCatalog(allProducts); // Renderizar productos iniciales
+                    } else {
+                        userId = 'anonymous-' + crypto.randomUUID(); // Fallback para userId
+                        isFirebaseReady = true;
+                        document.getElementById('user-id-display').textContent = 'Anónimo';
+                        window.renderCatalog(allProducts);
+                    }
+                });
+
+            } catch (e) {
+                console.error("Error al inicializar Firebase:", e);
+                window.showNotification('Error grave al iniciar la aplicación.', false);
+            }
+        };
+
+        // --- FIREBASE LISTENERS (CART) ---
+
+        function startCartListener() {
+            const cartRef = collection(db, `/artifacts/${appId}/users/${userId}/cart`);
+            const q = query(cartRef);
+
+            // Escuchar cambios en el carrito en tiempo real
+            unsubscribeCart = onSnapshot(q, (snapshot) => {
+                currentCartItems = [];
+                let totalItems = 0;
+                
+                snapshot.forEach(doc => {
+                    const item = doc.data();
+                    item.docId = doc.id; // Guardar el ID del documento para eliminación/modificación
+                    currentCartItems.push(item);
+                    totalItems += item.quantity;
+                });
+
+                document.getElementById('cart-count').textContent = totalItems;
+            }, (error) => {
+                console.error("Error al escuchar el carrito:", error);
+                window.showNotification('Error de conexión con el carrito.', false);
+            });
+        }
+        
+        // --- UTILIDADES ---
+        
+        window.showNotification = (message, isSuccess = true) => {
             const notificationEl = document.getElementById('notification');
             notificationEl.textContent = message;
             notificationEl.className = `fixed top-5 right-5 ${isSuccess ? 'bg-green-600' : 'bg-red-600'} text-white p-4 rounded-lg shadow-2xl z-50 transition-opacity duration-500 opacity-100 block`;
@@ -364,24 +478,31 @@
                 notificationEl.style.opacity = '0';
                 setTimeout(() => notificationEl.classList.add('hidden'), 500);
             }, 3000);
-        }
+        };
 
         function formatPrice(price) {
-            const parts = price.split('.');
+            const priceStr = price.toFixed(2);
+            const parts = priceStr.split('.');
             return `<span class="text-xl">€</span>${parts[0]}.<span class="text-2xl">${parts[1] || '00'}</span>`;
         }
 
-        // --- Catalog Rendering Functions ---
+        // --- CATALOG RENDERING FUNCTIONS (Attach to window) ---
 
-        function renderCatalog(products) {
+        window.renderCatalog = (products) => {
             const container = document.getElementById('product-grid');
             let html = '';
 
             if (!container) return; 
 
+            if (products.length === 0) {
+                container.innerHTML = `<p class="col-span-4 text-center text-gray-400 p-8">No se encontraron productos en esta categoría.</p>`;
+                return;
+            }
+
             products.forEach(p => {
+                const priceFormatted = p.price.toFixed(2);
                 html += `
-                    <a href="#" onclick="selectProduct('${p.id}')" 
+                    <a href="#" onclick="window.selectProduct('${p.id}')" 
                        class="group block bg-[#1F2937] p-4 rounded-xl shadow-xl shadow-gray-900 hover:shadow-2xl hover:shadow-[#60A5FA]/30 transition duration-300 transform hover:-translate-y-1">
                         <!-- Image Placeholder -->
                         <div class="w-full bg-black aspect-square flex items-center justify-center border border-gray-700 rounded-lg group-hover:border-[#60A5FA] transition mb-4">
@@ -398,7 +519,7 @@
                             ${p.color}
                         </p>
                         <p class="text-xl text-[#10B981] font-semibold">
-                            €${p.price.split('.')[0]}.<span class="text-lg">${p.price.split('.')[1] || '00'}</span>
+                            €${priceFormatted.split('.')[0]}.<span class="text-lg">${priceFormatted.split('.')[1] || '00'}</span>
                         </p>
                         <button class="mt-4 w-full py-2 bg-[#60A5FA] text-white text-xs font-semibold uppercase rounded-lg transition hover:bg-[#3B82F6]">
                             VER PRODUCTO
@@ -408,23 +529,22 @@
             });
 
             container.innerHTML = html;
-        }
+        };
 
-        function filterCatalog(category) {
+        window.filterCatalog = (category) => {
             let filteredProducts;
             if (category === 'all') {
                 filteredProducts = allProducts;
             } else {
                 filteredProducts = allProducts.filter(p => p.category === category);
             }
-            renderCatalog(filteredProducts);
-            showNotification(`Mostrando ${filteredProducts.length} productos en: ${category === 'all' ? 'Todo' : category}`, true);
-        }
+            window.renderCatalog(filteredProducts);
+            window.showNotification(`Mostrando ${filteredProducts.length} productos en: ${category === 'all' ? 'Todo' : category}`, true);
+        };
         
-        // --- Funciones de Navegación y Vistas con Transición ---
+        // --- FUNCIONES DE NAVEGACIÓN Y VISTAS (Attach to window) ---
         
-        // Función para establecer la vista inicial
-        function checkInitialView() {
+        window.checkInitialView = () => {
             document.getElementById('catalogView').classList.add('hidden', 'opacity-0');
             document.getElementById('detailView').classList.add('hidden', 'opacity-0');
             document.getElementById('introView').classList.remove('hidden');
@@ -437,49 +557,43 @@
                     console.log("Autoplay prevented:", error);
                 });
             }
-        }
+        };
         
-        // 1. Entrar al sitio (de Intro a Catálogo)
-        function enterSite() {
+        window.enterSite = () => {
             const intro = document.getElementById('introView');
             const catalog = document.getElementById('catalogView');
 
-            // 1. Fade Out Intro
             intro.classList.remove('opacity-100');
             intro.classList.add('opacity-0');
 
             setTimeout(() => {
-                // 2. Hide Intro, Show Header, Show Catalog (Hidden state)
                 intro.classList.add('hidden');
                 document.getElementById('mainHeader').classList.remove('hidden');
                 catalog.classList.remove('hidden');
-                renderCatalog(allProducts); // Renderizar catálogo completo
+                window.renderCatalog(allProducts);
 
-                // 3. Fade In Catalog
                 setTimeout(() => {
                     catalog.classList.remove('opacity-0');
                     catalog.classList.add('opacity-100');
                 }, TRANSITION_DELAY); 
             }, TRANSITION_DURATION);
-        }
+        };
 
-        // 2. Mostrar vista de Detalle (de Catálogo a Detalle)
-        function selectProduct(id) {
+        window.selectProduct = (id) => {
             const product = allProducts.find(p => p.id === id);
             if (!product) {
-                showNotification('Error: Producto no encontrado.', false);
+                window.showNotification('Error: Producto no encontrado.', false);
                 return;
             }
             
             const catalog = document.getElementById('catalogView');
             const detail = document.getElementById('detailView');
 
-            // 1. Fade Out Catalog
             catalog.classList.remove('opacity-100');
             catalog.classList.add('opacity-0');
 
             // Inyectar datos
-            selectedProductPrice = parseFloat(product.price);
+            selectedProductPrice = product.price;
             document.getElementById('detail-name').textContent = product.name.toUpperCase();
             document.getElementById('detail-description').textContent = product.description;
             const formattedPrice = formatPrice(product.price);
@@ -492,90 +606,108 @@
             document.getElementById('quantity-selector').value = '1';
 
             setTimeout(() => {
-                // 2. Hide Catalog, Show Detail (Hidden state)
                 catalog.classList.add('hidden');
                 detail.classList.remove('hidden');
                 
-                // 3. Fade In Detail
                 setTimeout(() => {
                     detail.classList.remove('opacity-0');
                     detail.classList.add('opacity-100');
                 }, TRANSITION_DELAY);
             }, TRANSITION_DURATION);
-        }
+        };
 
-        // 3. Volver a la vista de Catálogo (de Detalle a Catálogo)
-        function backToCatalog() {
+        window.backToCatalog = () => {
             const detail = document.getElementById('detailView');
             const catalog = document.getElementById('catalogView');
             
             const currentView = detail.classList.contains('opacity-100') ? detail : catalog;
-            const nextView = catalog;
 
-            // 1. Fade Out Current View
             currentView.classList.remove('opacity-100');
             currentView.classList.add('opacity-0');
 
             setTimeout(() => {
-                // 2. Hide Current View, Show Next View (Catalog, in hidden state)
                 currentView.classList.add('hidden');
-                nextView.classList.remove('hidden');
-                renderCatalog(allProducts); // Asegurar que el catálogo completo se muestre al volver
+                catalog.classList.remove('hidden');
+                window.renderCatalog(allProducts);
 
-                // 3. Fade In Catalog
                 setTimeout(() => {
-                    nextView.classList.remove('opacity-0');
-                    nextView.classList.add('opacity-100');
+                    catalog.classList.remove('opacity-0');
+                    catalog.classList.add('opacity-100');
                 }, TRANSITION_DELAY);
             }, TRANSITION_DURATION);
-        }
+        };
 
-        // 4. Volver a la vista de Introducción (NUEVO)
-        function backToIntro() {
+        window.backToIntro = () => {
             const detail = document.getElementById('detailView');
             const catalog = document.getElementById('catalogView');
             const intro = document.getElementById('introView');
 
             const currentView = detail.classList.contains('opacity-100') ? detail : catalog;
 
-            // 1. Fade Out Current View
             currentView.classList.remove('opacity-100');
             currentView.classList.add('opacity-0');
             document.getElementById('mainHeader').classList.add('hidden');
 
             setTimeout(() => {
-                // 2. Hide Current View, Show Intro (Hidden state)
                 currentView.classList.add('hidden');
                 intro.classList.remove('hidden');
 
-                // 3. Fade In Intro
                 setTimeout(() => {
                     intro.classList.remove('opacity-0');
                     intro.classList.add('opacity-100');
                     document.getElementById('video-bg').play().catch(error => console.log("Autoplay prevented:", error));
                 }, TRANSITION_DELAY);
             }, TRANSITION_DURATION);
-        }
+        };
 
 
-        // --- Funciones de Compra y Carrito ---
+        // --- FUNCIONES DE CARRITO Y COMPRA (Attach to window) ---
         
-        function addToCart() {
+        window.addToCart = async () => {
+            if (!isFirebaseReady) {
+                window.showNotification('Conectando a la base de datos, por favor espera.', false);
+                return;
+            }
+
             const quantity = parseInt(document.getElementById('quantity-selector').value);
             const size = document.getElementById('size-selector').value;
+            const id = document.getElementById('detail-sku-ref').value;
             const name = document.getElementById('detail-product-name').value;
+            const productPrice = selectedProductPrice;
+            
+            const cartRef = collection(db, `/artifacts/${appId}/users/${userId}/cart`);
+            const itemDocRef = doc(cartRef, id); // Usar el ID del producto como ID del documento en el carrito
+            
+            try {
+                const newItem = {
+                    productId: id,
+                    name: name,
+                    size: size,
+                    quantity: quantity,
+                    price: productPrice,
+                    timestamp: serverTimestamp()
+                };
 
-            cartCount += quantity;
-            document.getElementById('cart-count').textContent = cartCount;
-            
-            showNotification(`Se añadieron ${quantity} unidades (Talla ${size}) de ${name} al carrito.`, true);
-        }
+                await setDoc(itemDocRef, newItem);
+                window.showNotification(`Se añadieron ${quantity} unidades (Talla ${size}) de ${name} al carrito.`, true);
+
+            } catch (error) {
+                console.error("Error al añadir al carrito:", error);
+                window.showNotification('Error al guardar el producto en el carrito.', false);
+            }
+        };
         
-        function openCheckoutModal() {
-            const quantity = parseInt(document.getElementById('quantity-selector').value);
-            const total = (selectedProductPrice * quantity).toFixed(2);
-            
-            document.getElementById('checkout-total-price').textContent = `€${total}`;
+        window.openCheckoutModal = () => {
+            if (currentCartItems.length === 0) {
+                window.showNotification('El carrito está vacío. Añade productos primero.', false);
+                return;
+            }
+
+            const totalAmount = currentCartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2);
+            const totalItems = currentCartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+            document.getElementById('checkout-total-price').textContent = `€${totalAmount}`;
+            document.getElementById('checkout-total-items').textContent = totalItems;
 
             const modal = document.getElementById('checkoutModal');
             const content = document.getElementById('modalContent');
@@ -585,9 +717,9 @@
                 content.classList.remove('modal-enter');
                 content.classList.add('modal-enter-active');
             }, 10);
-        }
+        };
 
-        function closeModal() {
+        window.closeModal = () => {
             const modal = document.getElementById('checkoutModal');
             const content = document.getElementById('modalContent');
             
@@ -599,18 +731,47 @@
                 content.classList.remove('modal-enter'); 
                 content.classList.add('modal-enter-active'); 
             }, 300);
-        }
+        };
         
-        async function sendEmailNotification(fullName, email, productName, size, quantity, address) {
-            console.log("--- SIMULACIÓN DE ENVÍO DE CORREO ---");
-            console.log(`Destinatario: ${email} (${fullName})`);
-            
+        async function processOrder(formData) {
+            if (!isFirebaseReady) return false;
+
+            const totalAmount = currentCartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const ordersRef = collection(db, `/artifacts/${appId}/users/${userId}/orders`);
+            const cartRef = collection(db, `/artifacts/${appId}/users/${userId}/cart`);
+
             try {
+                // 1. SIMULACIÓN DE PAGO BANCARIO
                 await new Promise(resolve => setTimeout(resolve, 1500)); 
-                console.log("Simulación de API de correo: OK. Correo enviado.");
+                console.log(`Simulación de pago: Tarjeta ${formData.cardNumber.slice(-4)} procesada para €${totalAmount.toFixed(2)}. Transferencia a cuenta simulada OK.`);
+
+                // 2. CREAR DOCUMENTO DE ORDEN (TRANSACCIÓN)
+                const newOrder = {
+                    customerInfo: {
+                        fullName: formData.fullName,
+                        email: formData.email,
+                        address: formData.address,
+                        // No guardar datos sensibles de la tarjeta
+                        paymentMethod: `Card ending in ${formData.cardNumber.slice(-4)}`,
+                    },
+                    items: currentCartItems,
+                    totalAmount: totalAmount,
+                    paymentStatus: 'Simulated Paid',
+                    shippingStatus: 'Processing',
+                    timestamp: serverTimestamp()
+                };
+
+                await setDoc(doc(ordersRef), newOrder);
+
+                // 3. VACIAR CARRITO (ELIMINAR TODOS LOS DOCUMENTOS DEL CARRITO)
+                for (const item of currentCartItems) {
+                    await deleteDoc(doc(cartRef, item.docId));
+                }
+
                 return true; 
+
             } catch (error) {
-                console.error("Simulación de API de correo: Falla.", error);
+                console.error("Error al procesar la orden o al vaciar el carrito:", error);
                 return false; 
             }
         }
@@ -620,34 +781,33 @@
         document.getElementById('purchaseForm').addEventListener('submit', async function(event) {
             event.preventDefault(); 
             
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('email').value; 
-            const address = document.getElementById('address').value;
-            const quantity = document.getElementById('quantity-selector').value;
-            const size = document.getElementById('size-selector').value;
-            const name = document.getElementById('detail-product-name').value;
-            const total = document.getElementById('checkout-total-price').textContent; 
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value, 
+                address: document.getElementById('address').value,
+                cardNumber: document.getElementById('cardNumber').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                cvv: document.getElementById('cvv').value,
+            };
             
-            if (!fullName || !email || !address) {
-                showNotification('Por favor, completa todos los campos del formulario.', false);
+            if (!formData.fullName || !formData.email || !formData.address || !formData.cardNumber || !formData.expiryDate || !formData.cvv) {
+                window.showNotification('Por favor, completa todos los campos de envío y pago.', false);
                 return;
             }
 
-            closeModal();
-            
-            showNotification('Procesando pago y enviando confirmación...', true);
-            const emailSent = await sendEmailNotification(fullName, email, name, size, quantity, address);
+            window.closeModal();
+            window.showNotification('Procesando pago y confirmando orden...', true);
 
-            if (emailSent) {
-                showNotification(`¡Compra Exitosa! Un email de confirmación (Total: ${total}) fue enviado a ${email}.`, true);
+            const success = await processOrder(formData);
+
+            if (success) {
+                window.showNotification(`¡Compra Exitosa! Orden registrada. Total: €${formData.totalAmount}. Se envió email simulado a ${formData.email}.`, true);
             } else {
-                 showNotification('Compra procesada, pero falló el envío del correo de confirmación.', false);
+                 window.showNotification('Error: La orden no pudo ser procesada. Intenta de nuevo.', false);
             }
             
-            cartCount = 0;
-            document.getElementById('cart-count').textContent = cartCount;
             // Espera a que la notificación termine, luego transiciona al catálogo
-            setTimeout(backToCatalog, 4000); 
+            setTimeout(window.backToCatalog, 4000); 
         });
         
     </script>
